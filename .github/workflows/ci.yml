@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    # Mirrors compose.yaml, including the host port, because
+    # application.properties points at localhost:5433. When the repository
+    # tests move to Testcontainers (PLAN.md, milestone 5), this service can go.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: readlater
+          POSTGRES_USER: readlater
+          POSTGRES_PASSWORD: readlater
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U readlater -d readlater"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The version comes from .java-version, so the pin lives in one file.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+          cache: maven
+
+      - run: ./mvnw -B verify
