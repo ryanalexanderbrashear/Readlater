@@ -34,3 +34,16 @@ build/
 
 ### macOS ###
 .DS_Store
+
+### Windows ###
+Thumbs.db
+
+### Environment: an example may be committed, real values never are ###
+.env
+.env.*
+!.env.example
+
+### Claude Code's per-developer settings ###
+# They hold absolute paths into one home directory, so committing them breaks
+# them for everyone else.
+.claude/settings.local.json

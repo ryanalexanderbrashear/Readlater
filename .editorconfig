@@ -1,0 +1,12 @@
+root = true
+
+# No indent rule on purpose: the generated files use tabs and the hand-written
+# code uses four spaces, and forcing either would rewrite the other.
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
